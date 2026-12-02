@@ -21,7 +21,8 @@ The page has two buttons:
 - **Refresh results** downloads any draws published since the last one on file and adds them to `data/*.csv`.
 - **Generate numbers** produces Set A and Set B for the next draw of each game. Press it again for an alternative pair.
 
-Each generated pair is saved to `history.json` and scored in the track record once its draw is published.
+Each generated pair is saved to `history.json` and scored in the track record once its draw is published,
+as matches plus the prize that line would have won (from the published prize breakdown, saved in `data/prizes.json`).
 
 The same steps from the command line:
 

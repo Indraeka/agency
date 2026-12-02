@@ -1,0 +1,438 @@
+{
+ "dailygrand": {
+  "2026-11-12": [
+   {
+    "extra": true,
+    "match": 5,
+    "prize": "$1,000 a day for life"
+   },
+   {
+    "extra": false,
+    "match": 5,
+    "prize": "$25,000 a year for life"
+   },
+   {
+    "extra": true,
+    "match": 4,
+    "prize": "$1,000.00"
+   },
+   {
+    "extra": false,
+    "match": 4,
+    "prize": "$500.00"
+   },
+   {
+    "extra": true,
+    "match": 3,
+    "prize": "$100.00"
+   },
+   {
+    "extra": false,
+    "match": 3,
+    "prize": "$20.00"
+   },
+   {
+    "extra": true,
+    "match": 2,
+    "prize": "$10.00"
+   },
+   {
+    "extra": true,
+    "match": 1,
+    "prize": "$4.00"
+   },
+   {
+    "extra": true,
+    "match": 0,
+    "prize": "Free Ticket"
+   }
+  ],
+  "2026-11-23": [
+   {
+    "extra": true,
+    "match": 5,
+    "prize": "$1,000 a day for life"
+   },
+   {
+    "extra": false,
+    "match": 5,
+    "prize": "$25,000 a year for life"
+   },
+   {
+    "extra": true,
+    "match": 4,
+    "prize": "$1,000.00"
+   },
+   {
+    "extra": false,
+    "match": 4,
+    "prize": "$500.00"
+   },
+   {
+    "extra": true,
+    "match": 3,
+    "prize": "$100.00"
+   },
+   {
+    "extra": false,
+    "match": 3,
+    "prize": "$20.00"
+   },
+   {
+    "extra": true,
+    "match": 2,
+    "prize": "$10.00"
+   },
+   {
+    "extra": true,
+    "match": 1,
+    "prize": "$4.00"
+   },
+   {
+    "extra": true,
+    "match": 0,
+    "prize": "Free Ticket"
+   }
+  ],
+  "2026-11-26": [
+   {
+    "extra": true,
+    "match": 5,
+    "prize": "$1,000 a day for life"
+   },
+   {
+    "extra": false,
+    "match": 5,
+    "prize": "$25,000 a year for life"
+   },
+   {
+    "extra": true,
+    "match": 4,
+    "prize": "$1,000.00"
+   },
+   {
+    "extra": false,
+    "match": 4,
+    "prize": "$500.00"
+   },
+   {
+    "extra": true,
+    "match": 3,
+    "prize": "$100.00"
+   },
+   {
+    "extra": false,
+    "match": 3,
+    "prize": "$20.00"
+   },
+   {
+    "extra": true,
+    "match": 2,
+    "prize": "$10.00"
+   },
+   {
+    "extra": true,
+    "match": 1,
+    "prize": "$4.00"
+   },
+   {
+    "extra": true,
+    "match": 0,
+    "prize": "Free Ticket"
+   }
+  ]
+ },
+ "lotto649": {
+  "2026-11-11": [
+   {
+    "extra": false,
+    "match": 6,
+    "prize": "$5,000,000.00"
+   },
+   {
+    "extra": true,
+    "match": 5,
+    "prize": "$211,077.30"
+   },
+   {
+    "extra": false,
+    "match": 5,
+    "prize": "$1,611.50"
+   },
+   {
+    "extra": false,
+    "match": 4,
+    "prize": "$98.30"
+   },
+   {
+    "extra": false,
+    "match": 3,
+    "prize": "$10.00"
+   },
+   {
+    "extra": true,
+    "match": 2,
+    "prize": "$5.00"
+   },
+   {
+    "extra": false,
+    "match": 2,
+    "prize": "Free Ticket"
+   }
+  ],
+  "2026-11-14": [
+   {
+    "extra": false,
+    "match": 6,
+    "prize": "$5,000,000.00"
+   },
+   {
+    "extra": true,
+    "match": 5,
+    "prize": "$160,026.00"
+   },
+   {
+    "extra": false,
+    "match": 5,
+    "prize": "$1,083.80"
+   },
+   {
+    "extra": false,
+    "match": 4,
+    "prize": "$71.90"
+   },
+   {
+    "extra": false,
+    "match": 3,
+    "prize": "$10.00"
+   },
+   {
+    "extra": true,
+    "match": 2,
+    "prize": "$5.00"
+   },
+   {
+    "extra": false,
+    "match": 2,
+    "prize": "Free Ticket"
+   }
+  ],
+  "2026-11-21": [
+   {
+    "extra": false,
+    "match": 6,
+    "prize": "0"
+   },
+   {
+    "extra": true,
+    "match": 5,
+    "prize": "$56,696.50"
+   },
+   {
+    "extra": false,
+    "match": 5,
+    "prize": "$1,066.00"
+   },
+   {
+    "extra": false,
+    "match": 4,
+    "prize": "$79.10"
+   },
+   {
+    "extra": false,
+    "match": 3,
+    "prize": "$10.00"
+   },
+   {
+    "extra": true,
+    "match": 2,
+    "prize": "$5.00"
+   },
+   {
+    "extra": false,
+    "match": 2,
+    "prize": "Free Ticket"
+   }
+  ],
+  "2026-11-25": [
+   {
+    "extra": false,
+    "match": 6,
+    "prize": "0"
+   },
+   {
+    "extra": true,
+    "match": 5,
+    "prize": "$154,657.40"
+   },
+   {
+    "extra": false,
+    "match": 5,
+    "prize": "$1,225.30"
+   },
+   {
+    "extra": false,
+    "match": 4,
+    "prize": "$78.20"
+   },
+   {
+    "extra": false,
+    "match": 3,
+    "prize": "$10.00"
+   },
+   {
+    "extra": true,
+    "match": 2,
+    "prize": "$5.00"
+   },
+   {
+    "extra": false,
+    "match": 2,
+    "prize": "Free Ticket"
+   }
+  ]
+ },
+ "lottomax": {
+  "2026-11-10": [
+   {
+    "extra": false,
+    "match": 7,
+    "prize": "$10,000,000.00"
+   },
+   {
+    "extra": true,
+    "match": 6,
+    "prize": "$142,122.30"
+   },
+   {
+    "extra": false,
+    "match": 6,
+    "prize": "$4,525.30"
+   },
+   {
+    "extra": true,
+    "match": 5,
+    "prize": "$1,107.20"
+   },
+   {
+    "extra": false,
+    "match": 5,
+    "prize": "$107.20"
+   },
+   {
+    "extra": true,
+    "match": 4,
+    "prize": "$52.70"
+   },
+   {
+    "extra": false,
+    "match": 4,
+    "prize": "$20.00"
+   },
+   {
+    "extra": true,
+    "match": 3,
+    "prize": "$20.00"
+   },
+   {
+    "extra": false,
+    "match": 3,
+    "prize": "Free Ticket"
+   }
+  ],
+  "2026-11-13": [
+   {
+    "extra": false,
+    "match": 7,
+    "prize": "$15,000,000.00"
+   },
+   {
+    "extra": true,
+    "match": 6,
+    "prize": "$136,541.80"
+   },
+   {
+    "extra": false,
+    "match": 6,
+    "prize": "$4,637.50"
+   },
+   {
+    "extra": true,
+    "match": 5,
+    "prize": "$741.10"
+   },
+   {
+    "extra": false,
+    "match": 5,
+    "prize": "$88.90"
+   },
+   {
+    "extra": true,
+    "match": 4,
+    "prize": "$44.60"
+   },
+   {
+    "extra": false,
+    "match": 4,
+    "prize": "$20.00"
+   },
+   {
+    "extra": true,
+    "match": 3,
+    "prize": "$20.00"
+   },
+   {
+    "extra": false,
+    "match": 3,
+    "prize": "Free Ticket"
+   }
+  ],
+  "2026-11-24": [
+   {
+    "extra": false,
+    "match": 7,
+    "prize": "$30,000,000.00"
+   },
+   {
+    "extra": true,
+    "match": 6,
+    "prize": "0"
+   },
+   {
+    "extra": false,
+    "match": 6,
+    "prize": "$4,494.80"
+   },
+   {
+    "extra": true,
+    "match": 5,
+    "prize": "$705.90"
+   },
+   {
+    "extra": false,
+    "match": 5,
+    "prize": "$86.40"
+   },
+   {
+    "extra": true,
+    "match": 4,
+    "prize": "$41.80"
+   },
+   {
+    "extra": false,
+    "match": 4,
+    "prize": "$20.00"
+   },
+   {
+    "extra": true,
+    "match": 3,
+    "prize": "$20.00"
+   },
+   {
+    "extra": false,
+    "match": 3,
+    "prize": "Free Ticket"
+   }
+  ]
+ }
+}

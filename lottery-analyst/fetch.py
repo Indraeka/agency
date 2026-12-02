@@ -16,12 +16,14 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import html
 import re
 import shutil
 import ssl
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -140,6 +142,31 @@ def fetch_lottomaxnumbers(start: dt.date, end: dt.date) -> dict:
                 draws[f"{yy}-{mm}-{dd}"] = (sorted(main), bonus[0])
         time.sleep(0.4)
     return draws
+
+
+PRIZE_ROW = re.compile(
+    r"Match\s*(\d)/\d\s*(\+\s*(?:Bonus|GN))?\s*<td[^>]*>[^<]*<td[^>]*>([^<]+)</tr>", re.I)
+
+
+def fetch_prizes(game: str, date: str) -> list[dict]:
+    """Prize per winner for each tier of one draw, as published.
+
+    Returns [] when the breakdown is not published yet. Each tier is
+    {"match": n, "extra": bool, "prize": "$10.00" | "Free Ticket" | ...}.
+    """
+    slug = GAMES[game][0]
+    try:
+        page = http(f"https://www.lotteryextreme.com/canada/{slug}_numbers({date})", tries=2)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return []
+        raise
+    if date not in page:  # page for a different draw
+        return []
+    return [
+        {"match": int(n), "extra": bool(extra), "prize": " ".join(html.unescape(prize).split())}
+        for n, extra, prize in PRIZE_ROW.findall(page)
+    ]
 
 
 def validate(game: str, draws: dict, start: dt.date, end: dt.date) -> list[str]:

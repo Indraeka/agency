@@ -80,6 +80,7 @@
   td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 20px; }
   summary { cursor: pointer; font-weight: 700; }
+  td.won { font-weight: 700; color: var(--a); }
   .flag { color: var(--bad); font-weight: 700; }
   .meta { font-size: 13px; color: var(--muted); margin-top: 12px; }
 </style>
@@ -195,9 +196,15 @@ function renderHistory(history) {
       const tr = el("tr");
       tr.append(el("td", "num", fmtDate(h.draw_date)), el("td", null, h.label), el("td", null, name));
       const nums = el("td"); nums.append(balls(h[key], { small: true, drawn: h.drawn ? h.drawn.main : null, extra: h[key === "set_a" ? "extra_a" : "extra_b"], extraName: "Grand Number", extraHit: h.drawn && h[key + "_bonus"] })); tr.append(nums);
-      let result = "Waiting for draw";
-      if (h.drawn) result = `${h[key + "_matches"]} of ${h[key].length} matched` + (h[key + "_bonus"] ? (h.extra_a != null ? " + Grand Number" : " + bonus") : "");
-      tr.append(el("td", "num", result));
+      let result = "Waiting for draw", won = false;
+      if (h.drawn) {
+        result = `${h[key + "_matches"]} of ${h[key].length} matched` + (h[key + "_bonus"] ? (h.extra_a != null ? " + Grand Number" : " + bonus") : "");
+        const prize = h[key + "_prize"];
+        if (prize === null || prize === undefined) result += " · prize not loaded, press Refresh";
+        else if (prize === "") result += " · No prize";
+        else { result += " · " + prize; won = true; }
+      }
+      tr.append(el("td", "num" + (won ? " won" : ""), result));
       table.append(tr);
     }
   }

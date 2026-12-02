@@ -27,12 +27,51 @@ import fetch
 
 HERE = Path(__file__).parent
 HISTORY = HERE / "history.json"
+PRIZES = HERE / "data" / "prizes.json"  # published prize breakdowns, by game and draw date
 LOCK = threading.Lock()
 EVIDENCE_CACHE: dict = {}
 
 
 def load_history() -> list:
     return json.loads(HISTORY.read_text()) if HISTORY.exists() else []
+
+
+def load_prizes() -> dict:
+    return json.loads(PRIZES.read_text()) if PRIZES.exists() else {}
+
+
+def update_prizes() -> None:
+    """Download prize breakdowns for drawn dates in the track record that lack one."""
+    prizes = load_prizes()
+    drawn = {g: set(analyze.load(g)[0]) for g in analyze.GAMES}
+    changed = False
+    for h in load_history():
+        g, d = h["game"], h["draw_date"]
+        if d in drawn[g] and not prizes.get(g, {}).get(d):
+            try:
+                tiers = fetch.fetch_prizes(g, d)
+            except Exception:  # noqa: BLE001 - prizes are optional; matches still show
+                continue
+            if tiers:
+                prizes.setdefault(g, {})[d] = tiers
+                changed = True
+    if changed:
+        PRIZES.write_text(json.dumps(prizes, indent=1, sort_keys=True) + "\n")
+
+
+def prize_for(tiers: list | None, matches: int, extra_hit: bool) -> str | None:
+    """Prize text for a line, "" for no prize, None if the breakdown is not known yet."""
+    if not tiers:
+        return None
+    by_key = {(t["match"], t["extra"]): t["prize"] for t in tiers}
+    prize = by_key.get((matches, True)) if extra_hit else None
+    if prize is None:
+        prize = by_key.get((matches, False), "")
+    if prize.lower().startswith("free"):
+        return "Free Play"
+    if prize.endswith(".00"):
+        prize = prize[:-3]
+    return prize
 
 
 def state() -> dict:
@@ -56,6 +95,7 @@ def state() -> dict:
             ],
         }
     history = []
+    prizes = load_prizes()
     for h in load_history():
         entry = dict(h, label=analyze.GAMES[h["game"]]["label"], drawn=None)
         hit = results[h["game"]].get(h["draw_date"])
@@ -67,6 +107,9 @@ def state() -> dict:
                 entry[f"{key}_bonus"] = bonus in h[key]
             if "extra_a" in h:  # the extra number is its own pick, not one of the main numbers
                 entry["set_a_bonus"], entry["set_b_bonus"] = h["extra_a"] == bonus, h["extra_b"] == bonus
+            tiers = prizes.get(h["game"], {}).get(h["draw_date"])
+            for key in ("set_a", "set_b"):
+                entry[f"{key}_prize"] = prize_for(tiers, entry[f"{key}_matches"], entry[f"{key}_bonus"])
         history.append(entry)
     history.sort(key=lambda e: (e["draw_date"], e["game"]), reverse=True)
     return {"today": today.isoformat(), "games": games, "history": history}
@@ -149,7 +192,11 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             body = {}
         if self.path == "/api/refresh":
-            self.guarded(lambda: {"refresh": fetch.refresh(log=lambda *_: None), "state": state()})
+            def do_refresh():
+                summary = fetch.refresh(log=lambda *_: None)
+                update_prizes()
+                return {"refresh": summary, "state": state()}
+            self.guarded(do_refresh)
         elif self.path == "/api/generate":
             variants = body.get("variants") if isinstance(body.get("variants"), dict) else {}
             self.guarded(lambda: {"picks": generate(variants), "state": state()})
