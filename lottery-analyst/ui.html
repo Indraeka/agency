@@ -200,7 +200,7 @@ function renderHistory(history) {
       if (h.drawn) {
         result = `${h[key + "_matches"]} of ${h[key].length} matched` + (h[key + "_bonus"] ? (h.extra_a != null ? " + Grand Number" : " + bonus") : "");
         const prize = h[key + "_prize"];
-        if (prize === null || prize === undefined) result += " · prize not loaded, press Refresh";
+        if (prize === null || prize === undefined) result += " · prize not published yet";
         else if (prize === "") result += " · No prize";
         else { result += " · " + prize; won = true; }
       }

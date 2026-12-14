@@ -140,6 +140,53 @@
     "match": 0,
     "prize": "Free Ticket"
    }
+  ],
+  "2026-12-03": [
+   {
+    "extra": true,
+    "match": 5,
+    "prize": "$1,000 a day for life"
+   },
+   {
+    "extra": false,
+    "match": 5,
+    "prize": "$25,000 a year for life"
+   },
+   {
+    "extra": true,
+    "match": 4,
+    "prize": "$1,000.00"
+   },
+   {
+    "extra": false,
+    "match": 4,
+    "prize": "$500.00"
+   },
+   {
+    "extra": true,
+    "match": 3,
+    "prize": "$100.00"
+   },
+   {
+    "extra": false,
+    "match": 3,
+    "prize": "$20.00"
+   },
+   {
+    "extra": true,
+    "match": 2,
+    "prize": "$10.00"
+   },
+   {
+    "extra": true,
+    "match": 1,
+    "prize": "$4.00"
+   },
+   {
+    "extra": true,
+    "match": 0,
+    "prize": "Free Ticket"
+   }
   ]
  },
  "lotto649": {

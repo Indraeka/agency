@@ -59,19 +59,38 @@ def update_prizes() -> None:
         PRIZES.write_text(json.dumps(prizes, indent=1, sort_keys=True) + "\n")
 
 
-def prize_for(tiers: list | None, matches: int, extra_hit: bool) -> str | None:
-    """Prize text for a line, "" for no prize, None if the breakdown is not known yet."""
-    if not tiers:
-        return None
-    by_key = {(t["match"], t["extra"]): t["prize"] for t in tiers}
-    prize = by_key.get((matches, True)) if extra_hit else None
-    if prize is None:
-        prize = by_key.get((matches, False), "")
+# Prizes that never change, used when a draw's published breakdown can't be
+# downloaded. None marks a tier whose amount varies by draw (pool shares).
+# (matches, extra number hit) -> prize; any combination not listed wins nothing.
+FIXED_PRIZES = {
+    "lotto649": {(6, False): None, (5, True): None, (5, False): None, (4, False): None,
+                 (3, False): "$10", (2, True): "$5", (2, False): "Free Play"},
+    "lottomax": {(7, False): None, (6, True): None, (6, False): None, (5, True): None,
+                 (5, False): None, (4, True): None, (4, False): "$20", (3, True): "$20",
+                 (3, False): "Free Play"},
+    "dailygrand": {(5, True): "$1,000 a day for life", (5, False): "$25,000 a year for life",
+                   (4, True): "$1,000", (4, False): "$500", (3, True): "$100", (3, False): "$20",
+                   (2, True): "$10", (1, True): "$4", (0, True): "Free Play"},
+}
+
+
+def _tidy(prize: str) -> str:
     if prize.lower().startswith("free"):
         return "Free Play"
-    if prize.endswith(".00"):
-        prize = prize[:-3]
-    return prize
+    return prize[:-3] if prize.endswith(".00") else prize
+
+
+def prize_for(game: str, tiers: list | None, matches: int, extra_hit: bool) -> str | None:
+    """Prize text for a line, "" for no prize, None if it depends on a breakdown not loaded yet."""
+    if tiers:
+        table = {(t["match"], t["extra"]): t["prize"] for t in tiers}
+    else:
+        table = FIXED_PRIZES[game]
+    keys = [(matches, True), (matches, False)] if extra_hit else [(matches, False)]
+    for key in keys:
+        if key in table:
+            return None if table[key] is None else _tidy(table[key])
+    return ""
 
 
 def state() -> dict:
@@ -109,7 +128,7 @@ def state() -> dict:
                 entry["set_a_bonus"], entry["set_b_bonus"] = h["extra_a"] == bonus, h["extra_b"] == bonus
             tiers = prizes.get(h["game"], {}).get(h["draw_date"])
             for key in ("set_a", "set_b"):
-                entry[f"{key}_prize"] = prize_for(tiers, entry[f"{key}_matches"], entry[f"{key}_bonus"])
+                entry[f"{key}_prize"] = prize_for(h["game"], tiers, entry[f"{key}_matches"], entry[f"{key}_bonus"])
         history.append(entry)
     history.sort(key=lambda e: (e["draw_date"], e["game"]), reverse=True)
     return {"today": today.isoformat(), "games": games, "history": history}
