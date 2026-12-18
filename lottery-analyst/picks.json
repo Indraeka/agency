@@ -1,0 +1,773 @@
+{
+  "lottomax": {
+    "game": "Lotto Max",
+    "next_draw": "2026-12-18",
+    "draws_analysed": 324,
+    "data_range": [
+      "2023-11-10",
+      "2026-12-15"
+    ],
+    "pool": 52,
+    "jackpot_odds": 133784560,
+    "set_a_pattern": [
+      4,
+      6,
+      11,
+      28,
+      30,
+      43,
+      50
+    ],
+    "set_b_anticrowd": [
+      36,
+      40,
+      44,
+      46,
+      49,
+      51,
+      52
+    ],
+    "tests": [
+      {
+        "key": "chi2",
+        "label": "Frequency chi-square (are some numbers favoured?)",
+        "observed": 27.782687505374493,
+        "null_mean": 44.72913459302419,
+        "null_lo": 28.92800143371892,
+        "null_hi": 63.55269257108519,
+        "p": 0.0325
+      },
+      {
+        "key": "max_abs_z",
+        "label": "Most extreme hot/cold number, |z|",
+        "observed": 2.2459441134033575,
+        "null_mean": 2.5379186375595535,
+        "null_lo": 1.7710711133649975,
+        "null_hi": 3.5385578131430737,
+        "p": 0.5275
+      },
+      {
+        "key": "repeat_prev",
+        "label": "Numbers repeated from previous draw (avg)",
+        "observed": 1.0154798761609907,
+        "null_mean": 0.9709992260061919,
+        "null_lo": 0.8761609907120743,
+        "null_hi": 1.065015479876161,
+        "p": 0.363
+      },
+      {
+        "key": "max_pair",
+        "label": "Most frequent pair, times drawn together",
+        "observed": 15.0,
+        "null_mean": 14.4885,
+        "null_lo": 13.0,
+        "null_hi": 17.0,
+        "p": 0.8735
+      },
+      {
+        "key": "mean_sum",
+        "label": "Average sum of main numbers",
+        "observed": 180.53086419753086,
+        "null_mean": 180.06419675925926,
+        "null_lo": 176.07083333333333,
+        "null_hi": 184.11126543209878,
+        "p": 0.8175
+      },
+      {
+        "key": "sd_sum",
+        "label": "Spread (SD) of sums",
+        "observed": 34.99191667494789,
+        "null_mean": 36.12573124180669,
+        "null_lo": 33.49527125987178,
+        "null_hi": 38.75216786620956,
+        "p": 0.403
+      },
+      {
+        "key": "mean_odd",
+        "label": "Average count of odd numbers",
+        "observed": 3.382716049382716,
+        "null_mean": 3.5009328703703706,
+        "null_lo": 3.3641975308641974,
+        "null_hi": 3.632716049382716,
+        "p": 0.086
+      },
+      {
+        "key": "consecutive_rate",
+        "label": "Share of draws with a consecutive pair",
+        "observed": 0.5925925925925926,
+        "null_mean": 0.6124097222222221,
+        "null_lo": 0.558641975308642,
+        "null_hi": 0.6635802469135802,
+        "p": 0.503
+      }
+    ],
+    "backtest": [
+      {
+        "strategy": "hot",
+        "draws": 224,
+        "mean_matches": 0.9642857142857143,
+        "expected_random": 0.9680528846153847,
+        "z": -0.06584417386544078,
+        "best_single_ticket": 4
+      },
+      {
+        "strategy": "cold",
+        "draws": 224,
+        "mean_matches": 1.0580357142857142,
+        "expected_random": 0.9680528846153847,
+        "z": 1.5727574182279747,
+        "best_single_ticket": 4
+      },
+      {
+        "strategy": "overdue",
+        "draws": 224,
+        "mean_matches": 1.0,
+        "expected_random": 0.9680528846153847,
+        "z": 0.5583850040749084,
+        "best_single_ticket": 3
+      },
+      {
+        "strategy": "ensemble",
+        "draws": 224,
+        "mean_matches": 0.9330357142857143,
+        "expected_random": 0.9680528846153847,
+        "z": -0.6120447045632466,
+        "best_single_ticket": 4
+      }
+    ],
+    "hot": [
+      [
+        6,
+        55,
+        1.6103905042942632
+      ],
+      [
+        36,
+        54,
+        1.449709895223529
+      ],
+      [
+        28,
+        52,
+        1.1283486770820608
+      ],
+      [
+        34,
+        52,
+        1.1283486770820608
+      ],
+      [
+        4,
+        51,
+        0.9676680680113264
+      ],
+      [
+        7,
+        51,
+        0.9676680680113264
+      ],
+      [
+        22,
+        51,
+        0.9676680680113264
+      ],
+      [
+        43,
+        51,
+        0.9676680680113264
+      ]
+    ],
+    "cold": [
+      [
+        17,
+        31,
+        -2.2459441134033575
+      ],
+      [
+        42,
+        36,
+        -1.4425410680496864
+      ],
+      [
+        27,
+        36,
+        -1.4425410680496864
+      ],
+      [
+        26,
+        37,
+        -1.2818604589789522
+      ],
+      [
+        15,
+        39,
+        -0.9604992408374838
+      ],
+      [
+        49,
+        40,
+        -0.7998186317667496
+      ],
+      [
+        37,
+        40,
+        -0.7998186317667496
+      ],
+      [
+        19,
+        40,
+        -0.7998186317667496
+      ]
+    ],
+    "overdue": [
+      [
+        18,
+        28
+      ],
+      [
+        12,
+        20
+      ],
+      [
+        1,
+        14
+      ],
+      [
+        26,
+        14
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        30,
+        12
+      ],
+      [
+        43,
+        11
+      ]
+    ]
+  },
+  "lotto649": {
+    "game": "Lotto 6/49",
+    "next_draw": "2026-12-19",
+    "draws_analysed": 324,
+    "data_range": [
+      "2023-11-11",
+      "2026-12-16"
+    ],
+    "pool": 49,
+    "jackpot_odds": 13983816,
+    "set_a_pattern": [
+      9,
+      18,
+      37,
+      39,
+      41,
+      46
+    ],
+    "set_b_anticrowd": [
+      30,
+      32,
+      40,
+      42,
+      43,
+      48
+    ],
+    "tests": [
+      {
+        "key": "chi2",
+        "label": "Frequency chi-square (are some numbers favoured?)",
+        "observed": 35.20679012345667,
+        "null_mean": 42.9352798353908,
+        "null_lo": 27.946270576131585,
+        "null_hi": 62.3281893004113,
+        "p": 0.3935
+      },
+      {
+        "key": "max_abs_z",
+        "label": "Most extreme hot/cold number, |z|",
+        "observed": 2.258555791978547,
+        "null_mean": 2.496352663476279,
+        "null_lo": 1.8089198762707621,
+        "null_hi": 3.5037014047079746,
+        "p": 0.696
+      },
+      {
+        "key": "repeat_prev",
+        "label": "Numbers repeated from previous draw (avg)",
+        "observed": 0.7368421052631579,
+        "null_mean": 0.7349860681114551,
+        "null_lo": 0.653250773993808,
+        "null_hi": 0.8204334365325078,
+        "p": 0.996
+      },
+      {
+        "key": "max_pair",
+        "label": "Most frequent pair, times drawn together",
+        "observed": 12.0,
+        "null_mean": 12.1375,
+        "null_lo": 10.975000000000009,
+        "null_hi": 14.0,
+        "p": 1.0
+      },
+      {
+        "key": "mean_sum",
+        "label": "Average sum of main numbers",
+        "observed": 151.12654320987653,
+        "null_mean": 149.98359413580246,
+        "null_lo": 146.4505401234568,
+        "null_hi": 153.54953703703706,
+        "p": 0.505
+      },
+      {
+        "key": "sd_sum",
+        "label": "Spread (SD) of sums",
+        "observed": 31.710389490368122,
+        "null_mean": 32.706317835599606,
+        "null_lo": 30.3771984905262,
+        "null_hi": 35.096914481989565,
+        "p": 0.4275
+      },
+      {
+        "key": "mean_odd",
+        "label": "Average count of odd numbers",
+        "observed": 3.1203703703703702,
+        "null_mean": 3.060742283950617,
+        "null_lo": 2.935185185185185,
+        "null_hi": 3.1882716049382718,
+        "p": 0.3685
+      },
+      {
+        "key": "consecutive_rate",
+        "label": "Share of draws with a consecutive pair",
+        "observed": 0.49074074074074076,
+        "null_mean": 0.49498611111111107,
+        "null_lo": 0.44135802469135804,
+        "null_hi": 0.5493827160493827,
+        "p": 0.9115
+      }
+    ],
+    "backtest": [
+      {
+        "strategy": "hot",
+        "draws": 224,
+        "mean_matches": 0.7589285714285714,
+        "expected_random": 0.7346938775510204,
+        "z": 0.4772638498827481,
+        "best_single_ticket": 3
+      },
+      {
+        "strategy": "cold",
+        "draws": 224,
+        "mean_matches": 0.7678571428571429,
+        "expected_random": 0.7346938775510204,
+        "z": 0.6530978998395521,
+        "best_single_ticket": 3
+      },
+      {
+        "strategy": "overdue",
+        "draws": 224,
+        "mean_matches": 0.7232142857142857,
+        "expected_random": 0.7346938775510204,
+        "z": -0.22607234994446138,
+        "best_single_ticket": 3
+      },
+      {
+        "strategy": "ensemble",
+        "draws": 224,
+        "mean_matches": 0.7678571428571429,
+        "expected_random": 0.7346938775510204,
+        "z": 0.6530978998395521,
+        "best_single_ticket": 3
+      }
+    ],
+    "hot": [
+      [
+        39,
+        53,
+        2.258555791978547
+      ],
+      [
+        9,
+        52,
+        2.089077639134826
+      ],
+      [
+        41,
+        48,
+        1.411165027759941
+      ],
+      [
+        42,
+        48,
+        1.411165027759941
+      ],
+      [
+        46,
+        48,
+        1.411165027759941
+      ],
+      [
+        28,
+        46,
+        1.0722087220724985
+      ],
+      [
+        37,
+        46,
+        1.0722087220724985
+      ],
+      [
+        49,
+        46,
+        1.0722087220724985
+      ]
+    ],
+    "cold": [
+      [
+        47,
+        28,
+        -1.9783980291144834
+      ],
+      [
+        31,
+        30,
+        -1.639441723427041
+      ],
+      [
+        19,
+        30,
+        -1.639441723427041
+      ],
+      [
+        43,
+        32,
+        -1.3004854177395986
+      ],
+      [
+        24,
+        32,
+        -1.3004854177395986
+      ],
+      [
+        6,
+        34,
+        -0.9615291120521561
+      ],
+      [
+        38,
+        35,
+        -0.7920509592084348
+      ],
+      [
+        12,
+        35,
+        -0.7920509592084348
+      ]
+    ],
+    "overdue": [
+      [
+        14,
+        28
+      ],
+      [
+        48,
+        26
+      ],
+      [
+        13,
+        25
+      ],
+      [
+        7,
+        21
+      ],
+      [
+        45,
+        19
+      ],
+      [
+        5,
+        17
+      ],
+      [
+        29,
+        15
+      ],
+      [
+        31,
+        11
+      ]
+    ]
+  },
+  "dailygrand": {
+    "game": "Daily Grand",
+    "next_draw": "2026-12-21",
+    "draws_analysed": 327,
+    "data_range": [
+      "2023-11-02",
+      "2026-12-17"
+    ],
+    "pool": 49,
+    "jackpot_odds": 13348188,
+    "set_a_pattern": [
+      5,
+      30,
+      36,
+      37,
+      42
+    ],
+    "set_b_anticrowd": [
+      20,
+      40,
+      41,
+      43,
+      46
+    ],
+    "extra_name": "Grand Number",
+    "extra_a": 2,
+    "extra_b": 6,
+    "tests": [
+      {
+        "key": "chi2",
+        "label": "Frequency chi-square (are some numbers favoured?)",
+        "observed": 51.04954128440333,
+        "null_mean": 44.28473914373059,
+        "null_lo": 28.69085626911296,
+        "null_hi": 63.81801223241547,
+        "p": 0.428
+      },
+      {
+        "key": "max_abs_z",
+        "label": "Most extreme hot/cold number, |z|",
+        "observed": 2.855903659144325,
+        "null_mean": 2.5179945176778817,
+        "null_lo": 1.7597735340941376,
+        "null_hi": 3.5866570758444496,
+        "p": 0.4635
+      },
+      {
+        "key": "repeat_prev",
+        "label": "Numbers repeated from previous draw (avg)",
+        "observed": 0.4662576687116564,
+        "null_mean": 0.509728527607362,
+        "null_lo": 0.44171779141104295,
+        "null_hi": 0.5797546012269938,
+        "p": 0.2365
+      },
+      {
+        "key": "max_pair",
+        "label": "Most frequent pair, times drawn together",
+        "observed": 9.0,
+        "null_mean": 9.6275,
+        "null_lo": 8.0,
+        "null_hi": 12.0,
+        "p": 1.0
+      },
+      {
+        "key": "mean_sum",
+        "label": "Average sum of main numbers",
+        "observed": 127.79816513761467,
+        "null_mean": 124.98369342507645,
+        "null_lo": 121.64525993883792,
+        "null_hi": 128.2396024464832,
+        "p": 0.089
+      },
+      {
+        "key": "sd_sum",
+        "label": "Spread (SD) of sums",
+        "observed": 30.005844430663746,
+        "null_mean": 30.22667895280096,
+        "null_lo": 28.062661402149647,
+        "null_hi": 32.338576829991794,
+        "p": 0.8495
+      },
+      {
+        "key": "mean_odd",
+        "label": "Average count of odd numbers",
+        "observed": 2.599388379204893,
+        "null_mean": 2.551116972477064,
+        "null_lo": 2.434250764525994,
+        "null_hi": 2.669724770642202,
+        "p": 0.425
+      },
+      {
+        "key": "consecutive_rate",
+        "label": "Share of draws with a consecutive pair",
+        "observed": 0.3302752293577982,
+        "null_mean": 0.35959633027522936,
+        "null_lo": 0.308868501529052,
+        "null_hi": 0.41284403669724773,
+        "p": 0.2825
+      },
+      {
+        "key": "extra_chi2",
+        "label": "Grand Number frequency chi-square",
+        "observed": 8.678899082568808,
+        "null_mean": 6.0353715596330275,
+        "null_lo": 1.1865443425076452,
+        "null_hi": 14.58715596330275,
+        "p": 0.3895
+      }
+    ],
+    "backtest": [
+      {
+        "strategy": "hot",
+        "draws": 227,
+        "mean_matches": 0.5594713656387665,
+        "expected_random": 0.5102040816326532,
+        "z": 1.1454221251395311,
+        "best_single_ticket": 3
+      },
+      {
+        "strategy": "cold",
+        "draws": 227,
+        "mean_matches": 0.47577092511013214,
+        "expected_random": 0.5102040816326532,
+        "z": -0.8005413757818306,
+        "best_single_ticket": 2
+      },
+      {
+        "strategy": "overdue",
+        "draws": 227,
+        "mean_matches": 0.5462555066079295,
+        "expected_random": 0.5102040816326532,
+        "z": 0.8381647302572112,
+        "best_single_ticket": 2
+      },
+      {
+        "strategy": "ensemble",
+        "draws": 227,
+        "mean_matches": 0.5594713656387665,
+        "expected_random": 0.5102040816326532,
+        "z": 1.1454221251395311,
+        "best_single_ticket": 2
+      }
+    ],
+    "hot": [
+      [
+        37,
+        49,
+        2.855903659144325
+      ],
+      [
+        42,
+        49,
+        2.855903659144325
+      ],
+      [
+        5,
+        40,
+        1.211708471569044
+      ],
+      [
+        18,
+        40,
+        1.211708471569044
+      ],
+      [
+        25,
+        40,
+        1.211708471569044
+      ],
+      [
+        36,
+        40,
+        1.211708471569044
+      ],
+      [
+        33,
+        39,
+        1.0290201173940128
+      ],
+      [
+        45,
+        39,
+        1.0290201173940128
+      ]
+    ],
+    "cold": [
+      [
+        40,
+        20,
+        -2.4420586119315804
+      ],
+      [
+        15,
+        23,
+        -1.8939935494064866
+      ],
+      [
+        4,
+        23,
+        -1.8939935494064866
+      ],
+      [
+        38,
+        24,
+        -1.7113051952314553
+      ],
+      [
+        9,
+        24,
+        -1.7113051952314553
+      ],
+      [
+        26,
+        25,
+        -1.5286168410564243
+      ],
+      [
+        34,
+        26,
+        -1.345928486881393
+      ],
+      [
+        16,
+        27,
+        -1.1632401327063617
+      ]
+    ],
+    "overdue": [
+      [
+        4,
+        37
+      ],
+      [
+        15,
+        35
+      ],
+      [
+        31,
+        28
+      ],
+      [
+        19,
+        27
+      ],
+      [
+        42,
+        21
+      ],
+      [
+        1,
+        20
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        43,
+        18
+      ]
+    ]
+  }
+}
